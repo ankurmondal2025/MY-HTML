@@ -1,0 +1,100 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inventory &amp; Order Input Matrix</title>
+</head>
+<body>
+  <h1 align="center">📦 Inventory &amp; Restock Input Matrix</h1>
+  <p align="center">Pure HTML Table + <code>&lt;datalist&gt;</code>, <code>range</code>, <code>color</code> &amp; <code>search</code> (Zero CSS)</p>
+
+  <form action="#" method="post">
+    <table border="1" cellpadding="10" cellspacing="0" width="96%" align="center">
+      <caption><strong>SKU Entry &amp; Restock Control</strong></caption>
+
+      <thead>
+        <tr>
+          <th>SKU / Search</th>
+          <th>Product Name</th>
+          <th>Supplier (Datalist)</th>
+          <th>Stock Level (0–100)</th>
+          <th>Reorder Qty</th>
+          <th>Tag Color</th>
+          <th>Priority</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><input type="search" name="sku_1" placeholder="SKU-101" size="10" /></td>
+          <td><input type="text" name="prod_1" placeholder="Mechanical Keyboard" size="18" required /></td>
+          <td>
+            <input list="suppliers" name="sup_1" placeholder="Pick or type" size="14" />
+          </td>
+          <td align="center">
+            <input type="range" name="stock_1" min="0" max="100" value="25" /><br />
+            <small>Low stock alert</small>
+          </td>
+          <td align="center"><input type="number" name="order_1" min="0" max="500" value="30" /></td>
+          <td align="center"><input type="color" name="tag_1" value="#2e7d32" /></td>
+          <td>
+            <select name="prio_1">
+              <option value="high">High</option>
+              <option value="normal" selected>Normal</option>
+              <option value="low">Low</option>
+            </select>
+          </td>
+          <td align="center">
+            <label><input type="checkbox" name="hold_1" /> Hold</label><br />
+            <button type="submit">Update</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td><input type="search" name="sku_2" placeholder="SKU-204" size="10" /></td>
+          <td><input type="text" name="prod_2" placeholder="USB-C Hub" size="18" /></td>
+          <td>
+            <input list="suppliers" name="sup_2" placeholder="Pick or type" size="14" />
+          </td>
+          <td align="center">
+            <input type="range" name="stock_2" min="0" max="100" value="75" /><br />
+            <small>Healthy</small>
+          </td>
+          <td align="center"><input type="number" name="order_2" min="0" max="500" value="10" /></td>
+          <td align="center"><input type="color" name="tag_2" value="#1565c0" /></td>
+          <td>
+            <select name="prio_2">
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low" selected>Low</option>
+            </select>
+          </td>
+          <td align="center">
+            <label><input type="checkbox" name="hold_2" checked /> Hold</label><br />
+            <button type="reset">Reset</button>
+          </td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td colspan="5">
+            <label>Batch Note: <input type="text" name="batch_note" placeholder="Warehouse A / urgent dispatch" size="40" /></label>
+          </td>
+          <td colspan="3" align="right">
+            <input type="submit" value="Submit Inventory" />
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <datalist id="suppliers">
+      <option value="Apex Electronics" />
+      <option value="Bharat Wholesale" />
+      <option value="Metro Office Supply" />
+      <option value="Prime Components" />
+    </datalist>
+  </form>
+</body>
+</html>
